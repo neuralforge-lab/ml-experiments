@@ -1,0 +1,31 @@
+experiment:
+  name: "ROCm LLM Inference - LLaMA-3.1-8B FP16"
+  id: "exp-001"
+  date: "2026-05-20"
+  author: "neuralforge-lab"
+  description: "Baseline LLM inference benchmark on AMD Instinct MI210"
+
+model:
+  name: "meta-llama/Llama-3.1-8B"
+  dtype: "float16"
+  quantization: null
+  max_new_tokens: 256
+
+hardware:
+  gpu: "AMD Instinct MI210"
+  vram_gb: 64
+  driver: "ROCm 6.2.0"
+  os: "Ubuntu 22.04"
+  python: "3.11"
+  torch: "2.4.0+rocm6.2"
+
+benchmark:
+  batch_sizes: [1, 4, 8, 16, 32]
+  input_lengths: [128, 512, 1024, 2048]
+  iterations: 10
+  warmup: 3
+  seed: 42
+
+notes: |
+  First baseline run on MI210. Comparing against A100-80GB reference numbers.
+  Focus: throughput scaling with batch size, memory utilization.
